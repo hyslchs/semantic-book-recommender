@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="使用自己的館藏資料進行語意搜尋與相似書推薦。" />
+    <title>語意書籍推薦系統</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">SEMANTIC BOOK RECOMMENDER</p>
+          <h1>從一句話，找到值得閱讀的下一本書。</h1>
+          <p class="subtitle">以你的書目資料、OpenAI embeddings 與 LanceDB 建立語意檢索。</p>
+        </div>
+        <div id="status" class="status">正在確認系統狀態…</div>
+      </header>
+
+      <nav class="tabs" aria-label="推薦模式">
+        <button class="tab active" data-view="search">語意搜尋</button>
+        <button class="tab" data-view="explore">書目探索</button>
+      </nav>
+
+      <section id="search-view" class="panel">
+        <form id="search-form" class="search-form">
+          <label class="sr-only" for="query">搜尋主題、書名或閱讀需求</label>
+          <input
+            id="query"
+            maxlength="500"
+            placeholder="例如：適合青少年的台灣歷史入門讀物"
+            required
+          />
+          <button type="submit">搜尋</button>
+        </form>
+        <div class="examples" aria-label="搜尋範例">
+          <button data-example="人工智慧與社會倫理">人工智慧與社會倫理</button>
+          <button data-example="適合親子共讀的自然科學繪本">親子自然科學</button>
+          <button data-example="城市設計與永續生活">城市與永續</button>
+        </div>
+      </section>
+
+      <section id="explore-view" class="panel hidden">
+        <div class="explore-heading">
+          <div>
+            <p class="eyebrow">CURRENT SEED</p>
+            <h2>以一本書繼續探索</h2>
+          </div>
+          <button id="random-button" class="secondary">隨機選一本</button>
+        </div>
+        <div id="seed"></div>
+      </section>
+
+      <div id="message" class="message" aria-live="polite"></div>
+      <section id="results-section" class="results-section hidden">
+        <div class="results-heading">
+          <h2 id="results-title">搜尋結果</h2>
+          <span id="result-count"></span>
+        </div>
+        <div id="results" class="grid"></div>
+      </section>
+
+      <footer>
+        <span>OpenAI embeddings × LanceDB</span>
+        <a href="/docs">API 文件</a>
+      </footer>
+    </main>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
+

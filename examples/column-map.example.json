@@ -1,0 +1,12 @@
+{
+  "館藏編號": "id",
+  "國際標準書號": "isbn",
+  "書名": "title",
+  "作者": "author",
+  "出版年": "year",
+  "內容簡介": "description",
+  "主題詞": "subjects",
+  "館藏地": "location",
+  "索書號": "call_number"
+}
+

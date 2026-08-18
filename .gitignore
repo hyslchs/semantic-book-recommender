@@ -1,0 +1,52 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# User catalogs, embeddings, and databases
+data/
+storage/
+db/
+*.csv
+!examples/catalog-template.csv
+*.tsv
+*.parquet
+*.jsonl
+*.arrow
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.lance/
+
+# Survey, evaluation, and participant artifacts
+evaluation*/
+questionnaire*/
+survey*/
+responses*/
+participants*/
+seed_5_books*
+*evaluation*.csv
+*evaluation*.xlsx
+*responses*.csv
+*participants*.csv
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
